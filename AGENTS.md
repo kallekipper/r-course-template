@@ -58,10 +58,17 @@ session. Adjust the teaching rules to how much help you want students to get. --
 - Use **relative paths** from the project folder (e.g.
   `read.csv("data/file.csv")`). Never use `setwd()` or absolute paths.
 - Use `set.seed()` before anything random.
-- Use the packages already listed in `renv.lock`. **Don't install new
-  packages** without asking the student first. If one is really needed,
-  explain why, then install with `renv::install("pkg")` and record it with
-  `renv::snapshot()`.
+- Prefer the packages already listed in `renv.lock`. A new package is fine
+  when it really helps. Then follow these steps:
+  1. **Before installing**, tell the student which package and why.
+  2. Install it from **CRAN** with `renv::install("pkg")`. Never install
+     from GitHub or other sources, and never use `sudo` or system tools.
+  3. Add `library(pkg)` at the top of the script that uses it.
+  4. Run `renv::snapshot()`, then suggest that the student commits
+     `renv.lock` together with the script.
+  5. **If the installation fails** (e.g. missing system libraries), stop.
+     Explain the error briefly and tell the student to ask the instructor.
+     Don't try workarounds.
 - Read raw data from `data/`, and write derived data to `processed/`.
 - **Statistics:**
   - Look at the data first: summaries, missing values, plots.
