@@ -41,7 +41,7 @@ If you already have one, skip this step.
 
 1. On **your** repository page: **Code** (green button) → **Codespaces** tab →
    **Create codespace on main**.
-2. A new browser tab opens. The first start takes **3–5 minutes**. Wait until
+2. A new browser tab opens. The first start takes **5–10 minutes**. Wait until
    the message **"Finishing up"** has disappeared completely.
 
 ### 4. Open RStudio
@@ -51,6 +51,11 @@ If you already have one, skip this step.
    Browser**). RStudio opens in a new tab.
 3. Keep both tabs open. The first tab is your codespace, the second is
    RStudio. You'll work mainly in RStudio.
+4. Open the project: in RStudio's **Files** tab (bottom right), click
+     `r-course.Rproj` and answer **Yes**. RStudio restarts briefly, and a
+     **Git** tab appears in the top-right pane. You need to do this only
+     once: RStudio remembers the project.
+
 
 ### 5. Start the AI agent
 
