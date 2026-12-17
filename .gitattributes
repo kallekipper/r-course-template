@@ -1,0 +1,3 @@
+# Linux line endings in the repo, so scripts run in the codespace
+* text=auto eol=lf
+*.csv -text

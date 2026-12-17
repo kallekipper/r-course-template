@@ -1,0 +1,46 @@
+{
+  "name": "R, RStudio and OpenCode",
+  "image": "ghcr.io/rocker-org/devcontainer/r-ver:4.6",
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": {
+    "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    // Precompiled packages for Ubuntu 26.04 ("resolute"). Update the codename
+    // if the image moves to a newer Ubuntu.
+    "RENV_CONFIG_REPOS_OVERRIDE": "https://p3m.dev/cran/__linux__/resolute/latest",
+    // In /workspaces, so the cache survives rebuilds
+    "RENV_PATHS_CACHE": "/workspaces/.renv-cache"
+    // RStudio doesn't see these directly: .devcontainer/rstudio-env.sh
+    // copies them to ~/.Renviron
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {},
+    "ghcr.io/rocker-org/devcontainer-features/r-packages:1": {
+      "packages": "renv"
+    },
+    "ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": {}
+  },
+  "postCreateCommand": {
+    "opencode": "npm install -g opencode-ai@1.19.6",
+    // Skipped until renv.lock exists (created once with renv::init())
+    "r-packages": "if [ -f renv.lock ]; then Rscript -e 'renv::restore(prompt = FALSE)'; fi"
+  },
+  "postAttachCommand": {
+    "rstudio-start": "bash .devcontainer/rstudio-env.sh && rserver"
+  },
+  "forwardPorts": [8787],
+  "portsAttributes": { "8787": { "label": "RStudio IDE" } },
+  "customizations": {
+    "vscode": {
+      // No R extension: R is used in RStudio. With renv, the extension
+      // can't find languageserver and shows error pop-ups. The Rocker image
+      // adds the extension itself; the minus sign opts out of it.
+      "extensions": ["-REditorSupport.r", "quarto.quarto"],
+      "settings": {
+        "terminal.integrated.sendKeybindingsToShell": true,
+        // Backup, in case the extension is installed anyway
+        "r.lsp.enabled": false
+      }
+    }
+  }
+}
