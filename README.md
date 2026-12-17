@@ -33,9 +33,11 @@ If you already have one, skip this step.
    **Create a new repository**.
 2. **Owner:** your own account.
    **Repository name:** e.g. `r-course-yourname`.
-   Choose **Private**.
-3. Click **Create repository**. You're now on *your* copy, so check that the
-   address shows your username.
+3. **Choose Private.** GitHub preselects *Public*, so change it. Your work
+   should be visible only to you.
+4. Click **Create repository**. You're now on *your* copy. Check two things:
+   the address shows your username, and the repository name has a
+   **Private** label next to it.
 
 ### 3. Open your workspace (codespace)
 
@@ -114,6 +116,10 @@ If something doesn't work, see **[Troubleshooting](#troubleshooting)** below.
    **Stop codespace**. Closing the browser tab is **not** enough: the codespace
    keeps running and uses up your free hours.
 
+**Push at the end of every class.** GitHub deletes a codespace that hasn't
+been used for 30 days, together with anything that wasn't pushed. Pushed work
+is safe on GitHub, and a new codespace brings it back.
+
 ---
 
 ## Working with the agent
@@ -173,6 +179,33 @@ work developed. You may be asked about it in the oral exam.
 
 ---
 
+## Installing a package
+
+The course packages are already installed. If you need another one, ask the
+agent or do it yourself in the R console. Either way, the steps are the same
+(here for the package `janitor`):
+
+1. `renv::install("janitor")` installs it into your project. When the agent
+   does this, it asks **Permission required**: read the command, then allow
+   it.
+2. Add `library(janitor)` at the top of the script that uses it.
+3. `renv::snapshot()` records the package in `renv.lock`, your project's list
+   of packages.
+4. **Commit** `renv.lock` together with your script, and **push**.
+
+Without steps 2–4 the package isn't recorded, and it will be missing if your
+codespace is ever created anew.
+
+If something goes wrong:
+
+- **The installation fails**, e.g. with messages about missing system
+  libraries or `sudo`: stop and ask the instructor. Don't let the agent try
+  workarounds.
+- **Other packages behave strangely after an installation:**
+  `renv::restore()` puts back the versions recorded in `renv.lock`.
+
+---
+
 ## Homework
 
 [Homework instructions and deadlines are in Moodle.]
@@ -222,12 +255,13 @@ Usage**.
 | Problem | What to do |
 |---------|------------|
 | No **Create codespace** button | Sign in to GitHub and verify your email address |
+| Your repository shows **Public** instead of **Private** | On your repository page: **Settings** → **General** → at the very bottom (**Danger Zone**), **Change visibility** → **Make private**, and confirm |
 | RStudio shows **"One second, just getting your codespace ready"** for a long time | The workspace is still being set up. Wait until "Finishing up" has disappeared in the first tab. If it still hangs: in the first tab, open a terminal (menu ☰ → **Terminal → New Terminal**), type `rserver`, press Enter, then reload the RStudio tab |
 | **Push** asks for a username or password/token | **File → Quit Session…** → **Start New Session**, then push again |
 | `opencode: command not found` | The setup isn't finished yet. Wait a minute and open a new terminal |
-| **Model is unavailable** / **Upstream request failed** | Press `Esc` twice, type `/models`, choose another free model, then try again |
+| **Model is unavailable** / **Upstream request failed** / **free usage exceeded** | The free model is busy or its free limit is used up. Press `Esc` twice, type `/models`, choose another free model, then try again |
 | OpenCode disappeared, and the terminal shows a prompt like `rstudio@...$` | Type `opencode --continue` and press Enter. You're back in your last conversation |
 | Pasting with `Ctrl+V` doesn't work in the terminal | Right-click → **Paste**, or `Ctrl+Shift+V`. If the browser asks for clipboard access, allow it |
-| An R package is missing | Ask the instructor. Don't install packages on your own unless told to |
+| `there is no package called '…'` | If the package is in `renv.lock`, run `renv::restore()`. Otherwise install it: see [Installing a package](#installing-a-package) |
 | A script from your laptop can't find a file | Use paths relative to the project folder, e.g. `read.csv("data/file.csv")`, not `C:/Users/...` |
 | Anything else | Take a screenshot and [contact the instructor: email / Moodle forum] |
