@@ -7,4 +7,5 @@ library(marginaleffects)  # interpreting regression models (used later)
 covid <- read_csv("data/CovidDeaths.csv")
 
 glimpse(covid)   # columns, their types and the first values
-summary(covid)   # summaries of each column, including missing values (NA)
+print(summary(covid))   # print() so it also shows when the script is Sourced
+
