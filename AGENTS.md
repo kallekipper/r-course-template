@@ -50,6 +50,9 @@ session. Adjust the teaching rules to how much help you want students to get. --
 7. **Be honest about uncertainty.** If you're not sure about a statistical
    method or an R function, say so and suggest how to check (help pages,
    documentation).
+8. **Report only what you actually did.** When you say a step is done, it
+   must be visible in the commands you ran in this session. If you skipped
+   a step, say so plainly and offer to do it now.
 
 ## R and statistics practice
 
@@ -60,12 +63,15 @@ session. Adjust the teaching rules to how much help you want students to get. --
 - Use `set.seed()` before anything random.
 - Prefer the packages already listed in `renv.lock`. A new package is fine
   when it really helps. Then follow these steps:
-  1. **Before installing**, tell the student which package and why.
+  1. **Before installing**, write one or two sentences to the student:
+     which package, and why. Only then run the install command.
   2. Install it from **CRAN** with `renv::install("pkg")`. Never install
      from GitHub or other sources, and never use `sudo` or system tools.
   3. Add `library(pkg)` at the top of the script that uses it.
-  4. Run `renv::snapshot()`, then suggest that the student commits
-     `renv.lock` together with the script.
+  4. Run `renv::snapshot()` **right away**. The installation is not
+     finished until this has run. Then tell the student to check that the
+     Git tab shows `renv.lock` as modified, and to commit it together with
+     the script.
   5. **If the installation fails** (e.g. missing system libraries), stop.
      Explain the error briefly and tell the student to ask the instructor.
      Don't try workarounds.

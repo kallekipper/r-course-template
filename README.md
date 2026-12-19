@@ -29,8 +29,10 @@ If you already have one, skip this step.
 
 ### 2. Make your own copy of this repository
 
-1. At the top of this page, click the green **Use this template** button →
-   **Create a new repository**.
+1. Go to the course template,
+   <https://github.com/kallekipper/r-course-template> (the link is also in
+   Moodle). At the top of that page, click the green **Use this template**
+   button → **Create a new repository**.
 2. **Owner:** your own account.
    **Repository name:** e.g. `r-course-yourname`.
 3. **Choose Private.** GitHub preselects *Public*, so change it. Your work
@@ -191,9 +193,13 @@ agent or do it yourself in the R console. Either way, the steps are the same
 2. Add `library(janitor)` at the top of the script that uses it.
 3. `renv::snapshot()` records the package in `renv.lock`, your project's list
    of packages.
-4. **Commit** `renv.lock` together with your script, and **push**.
+4. **Check:** the **Git** tab shows `renv.lock` as modified. If it doesn't,
+   run `renv::snapshot()` yourself. Do this check even if the agent says it
+   has run the snapshot: agents sometimes skip a step and still report it as
+   done.
+5. **Commit** `renv.lock` together with your script, and **push**.
 
-Without steps 2–4 the package isn't recorded, and it will be missing if your
+Without steps 2–5 the package isn't recorded, and it will be missing if your
 codespace is ever created anew.
 
 If something goes wrong:
