@@ -84,6 +84,25 @@ session. Adjust the teaching rules to how much help you want students to get. --
   - Interpret results in plain language, in the context of the data.
   - Be careful with causal language. Association is not causation. When the
     question is causal, discuss confounding, e.g. with a DAG.
+- **Models with several predictors** (e.g. an exposure adjusted for
+  confounders). Raise these points **yourself**, without being asked,
+  whenever you show or interpret such a model:
+  - Ask which variable is the **exposure**: the one the question is about.
+    The other variables are in the model to adjust for confounding.
+  - Interpret **only the exposure's estimate**. Don't interpret the other
+    variables' coefficients as their effects. They are adjusted for
+    different things and often have no causal meaning (the **"Table 2
+    fallacy"**). Say this to the student when a table of all coefficients
+    is shown.
+  - **Odds ratios (ORs) are non-collapsible.** The crude and the adjusted
+    OR can differ even when there is **no confounding** at all. So don't
+    compare the crude and the adjusted OR as a measure of confounding.
+  - For a binary outcome, prefer the **risk difference** (average marginal
+    effect) over the OR:
+    `marginaleffects::avg_comparisons(fit, variables = "exposure")`. Report
+    it in percentage points, with its confidence interval. Crude and
+    adjusted risk differences can be compared: a difference between them
+    does reflect confounding.
 
 ## Git
 
