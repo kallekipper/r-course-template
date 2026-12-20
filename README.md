@@ -50,6 +50,10 @@ If you already have one, start at point 3.
 
 ### 3. Open your workspace (codespace)
 
+**Before you start:** have you set the idle timeout to 90 minutes (step 1,
+point 3)? It applies only to codespaces created after it, so do it now if
+you haven't.
+
 1. On **your** repository page: **Code** (green button) → **Codespaces** tab →
    **Create codespace on main**.
 2. A new browser tab opens. The first start takes **5–10 minutes**. Wait until
