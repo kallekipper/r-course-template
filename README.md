@@ -275,7 +275,7 @@ Usage**.
 | No **Create codespace** button | Sign in to GitHub and verify your email address |
 | Your repository shows **Public** instead of **Private** | On your repository page: **Settings** → **General** → at the very bottom (**Danger Zone**), **Change visibility** → **Make private**, and confirm |
 | Reopening your codespace shows **"Setting up your codespace"** for more than 5 minutes | Close that tab. Go to <https://github.com/codespaces>, click **⋯** next to your codespace → **Open in browser** |
-| RStudio suddenly shows a **404** error | Your codespace stopped because GitHub thought it was idle. Nothing is lost. Go to <https://github.com/codespaces>, open your codespace, then RStudio from **Ports**. In the terminal, `opencode --continue` brings back your conversation. To make it happen less often, see step 1, point 3 |
+| RStudio suddenly shows a **404** or **502** error | Your codespace stopped because GitHub thought it was idle. Nothing is lost. Go to <https://github.com/codespaces>, open your codespace, then RStudio from **Ports**. In the terminal, `opencode --continue` brings back your conversation. To make it happen less often, see step 1, point 3 |
 | RStudio shows **"One second, just getting your codespace ready"** for a long time | The workspace is still being set up. Wait until "Finishing up" has disappeared in the first tab. If it still hangs: in the first tab, open a terminal (menu ☰ → **Terminal → New Terminal**), type `rserver`, press Enter, then reload the RStudio tab |
 | **Push** asks for a username or password/token | **File → Quit Session…** → **Start New Session**, then push again |
 | `opencode: command not found` | The setup isn't finished yet. Wait a minute and open a new terminal |
